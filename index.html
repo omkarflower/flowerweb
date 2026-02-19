@@ -1,13 +1,457 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMKAR Flowers | Premium Floral Services</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmKar Flowers | Luxury Flower Decoration & Wedding Styling | Ranchi</title>
+  <meta name="description"
+    content="OmKar Flowers — Premium flower decoration, luxury wedding styling, baroque theme setups, and event decor in Ranchi. Transform your celebration into a grand experience." />
+  <meta name="keywords"
+    content="flower decoration, wedding styling, event decor, Ranchi, baroque, luxury flowers, mandap decoration" />
+  <meta property="og:title" content="OmKar Flowers | Luxury Flower Decoration" />
+  <meta property="og:description" content="Premium flower decoration & wedding styling in Ranchi" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#D4AF37" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+
+<body>
+
+  <!-- ========== PAGE LOADER ========== -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-flower">
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-center"></div>
+    </div>
+    <p class="mt-6 text-gold font-cursive text-2xl tracking-wide">OmKar Flowers</p>
+  </div>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ========== FALLING PETALS (Global) ========== -->
+  <div id="fallingPetals" aria-hidden="true"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="fixed top-0 left-0 w-full z-[9995] nav-glass" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 no-underline">
+        <span class="text-3xl">🌸</span>
+        <span class="font-cursive text-2xl md:text-3xl text-gold">OmKar Flowers</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#packages" class="nav-link">Packages</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-4">
+        <!-- Dark Mode Toggle -->
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <div class="dark-toggle-circle"></div>
+        </button>
+        <!-- Hamburger (Mobile) -->
+        <div class="hamburger lg:hidden" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="flex flex-col gap-6">
+      <a href="#home" class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Home</a>
+      <a href="#about" class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">About</a>
+      <a href="#services"
+        class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Services</a>
+      <a href="#gallery"
+        class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Gallery</a>
+      <a href="#packages"
+        class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Packages</a>
+      <a href="#testimonials"
+        class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Testimonials</a>
+      <a href="#contact"
+        class="text-lg font-display font-semibold text-luxury dark:text-cream mobile-nav-link">Contact</a>
+      <div class="gold-line !mx-0 !w-full mt-4"></div>
+      <p class="font-cursive text-xl text-gold">OmKar Flowers</p>
+      <p class="text-sm text-gray-500">Luxury Floral Experiences</p>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero-section" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content px-4">
+      <p class="font-cursive text-gold text-2xl md:text-4xl mb-4 opacity-0" id="heroSub">Luxury Floral Experiences</p>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight opacity-0"
+        id="heroTitle">
+        OmKar<br />
+        <span class="text-gold">Flowers</span>
+      </h1>
+      <p class="font-body text-white/80 text-lg md:text-xl max-w-xl mx-auto mb-10 opacity-0" id="heroDesc">
+        Transform every celebration into a breathtaking experience with our exquisite floral artistry and
+        baroque-inspired décor.
+      </p>
+      <button class="cta-btn opacity-0" id="heroCta"
+        onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        Explore Our Services
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="section-padding bg-cream dark:bg-luxury" id="about">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left: Visual -->
+        <div class="relative" data-animate="fade-right">
+          <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"
+              alt="Luxury flower arrangement" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div
+            class="absolute -bottom-6 -right-6 bg-gold text-luxury font-display text-xl font-bold py-4 px-8 rounded-xl shadow-lg hidden md:block">
+            10+ Years
+          </div>
+        </div>
+        <!-- Right: Text -->
+        <div data-animate="fade-left">
+          <p class="section-subtitle">About Us</p>
+          <h2 class="section-title">Crafting Floral Masterpieces Since 2014</h2>
+          <div class="gold-line !mx-0"></div>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+            At OmKar Flowers, we believe every event deserves to be extraordinary. Based in the heart of Ranchi, we have
+            been transforming venues into breathtaking wonderlands through our exquisite flower decorations and
+            baroque-inspired designs.
+          </p>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+            Our team of passionate floral artisans combines traditional craftsmanship with contemporary aesthetics to
+            create décor that tells your unique story. From intimate gatherings to grand weddings, every detail is
+            meticulously crafted.
+          </p>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="text-center p-4 rounded-xl bg-white/50 dark:bg-luxury-light/50 backdrop-blur-sm">
+              <p class="text-3xl font-display font-bold text-gold">500+</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Events</p>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-white/50 dark:bg-luxury-light/50 backdrop-blur-sm">
+              <p class="text-3xl font-display font-bold text-gold">200+</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Weddings</p>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-white/50 dark:bg-luxury-light/50 backdrop-blur-sm">
+              <p class="text-3xl font-display font-bold text-gold">100%</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES SECTION ========== -->
+  <section class="section-padding bg-white dark:bg-luxury-light" id="services">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <p class="section-subtitle">What We Offer</p>
+        <h2 class="section-title">Our Services</h2>
+        <div class="gold-line"></div>
+        <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          From grand wedding stages to intimate birthday setups, we bring artistry and elegance to every occasion.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="servicesGrid">
+        <!-- Cards generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section class="section-padding bg-cream dark:bg-luxury" id="gallery">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <p class="section-subtitle">Our Portfolio</p>
+        <h2 class="section-title">Gallery</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="masonry-grid" id="galleryGrid">
+        <!-- Items generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <img src="" alt="Gallery preview" id="lightboxImg" />
+  </div>
+
+  <!-- ========== WEDDING PACKAGES ========== -->
+  <section class="section-padding bg-white dark:bg-luxury-light" id="packages">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <p class="section-subtitle">Choose Your Dream</p>
+        <h2 class="section-title">Wedding Packages</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="packagesGrid">
+        <!-- Cards generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section-padding bg-cream dark:bg-luxury" id="testimonials">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <p class="section-subtitle">What People Say</p>
+        <h2 class="section-title">Testimonials</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonialsGrid">
+        <!-- Cards generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INSTAGRAM PREVIEW ========== -->
+  <section class="section-padding bg-white dark:bg-luxury-light" id="instagram">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12" data-animate="fade-up">
+        <p class="section-subtitle">Follow Us</p>
+        <h2 class="section-title">Instagram</h2>
+        <div class="gold-line"></div>
+        <p class="text-gray-600 dark:text-gray-400">@omkarflowers</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="instaGrid">
+        <!-- Items generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI BOUQUET SUGGESTION ========== -->
+  <section class="section-padding bg-cream dark:bg-luxury" id="ai-suggestion">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12" data-animate="fade-up">
+        <p class="section-subtitle">Innovation</p>
+        <h2 class="section-title">AI Bouquet Suggestion</h2>
+        <div class="gold-line"></div>
+        <p class="text-gray-600 dark:text-gray-400">Tell us your occasion and we'll suggest the perfect arrangement</p>
+      </div>
+      <div class="ai-card" data-animate="fade-up">
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+          <select id="aiOccasion"
+            class="flex-1 px-4 py-3 rounded-xl border border-gold/30 bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold">
+            <option value="">Select Occasion</option>
+            <option value="wedding">Wedding</option>
+            <option value="birthday">Birthday</option>
+            <option value="anniversary">Anniversary</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="romantic">Romantic Dinner</option>
+          </select>
+          <select id="aiColor"
+            class="flex-1 px-4 py-3 rounded-xl border border-gold/30 bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold">
+            <option value="">Preferred Colors</option>
+            <option value="red">Classic Red</option>
+            <option value="pink">Soft Pink</option>
+            <option value="white">Pure White</option>
+            <option value="mixed">Mixed Vibrant</option>
+            <option value="pastel">Pastel Tones</option>
+          </select>
+          <button class="cta-btn !py-3" id="aiSuggestBtn">✨ Suggest</button>
+        </div>
+        <div id="aiResult" class="hidden">
+          <div class="p-6 rounded-xl bg-white/60 dark:bg-luxury-light/60 backdrop-blur-sm border border-gold/20">
+            <div class="flex items-start gap-4">
+              <span class="text-4xl">💐</span>
+              <div>
+                <h4 class="font-display font-bold text-lg text-luxury dark:text-cream mb-2" id="aiTitle">Enchanted Rose
+                  Cascade</h4>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed" id="aiDesc">A luxurious arrangement
+                  featuring premium red roses intertwined with baby's breath and eucalyptus.</p>
+                <p class="text-gold font-semibold mt-3" id="aiPrice">Estimated: ₹3,500 — ₹8,000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="section-padding bg-white dark:bg-luxury-light" id="contact">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16" data-animate="fade-up">
+        <p class="section-subtitle">Get In Touch</p>
+        <h2 class="section-title">Contact Us</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div data-animate="fade-right">
+          <h3 class="font-display text-2xl font-bold mb-6 text-luxury dark:text-cream">Let's Create Something Beautiful
+          </h3>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <span class="text-2xl mt-1">📍</span>
+              <div>
+                <p class="font-semibold text-luxury dark:text-cream">Our Location</p>
+                <p class="text-gray-600 dark:text-gray-400">Opp. Hanuman Mandir, Morabadi, Ranchi</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="text-2xl mt-1">📞</span>
+              <div>
+                <p class="font-semibold text-luxury dark:text-cream">Phone</p>
+                <a href="tel:08709783627" class="text-gold hover:underline">08709783627</a>
+                <span class="mx-2 text-gray-400">|</span>
+                <a href="tel:8797400994" class="text-gold hover:underline">8797400994</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="text-2xl mt-1">💬</span>
+              <div>
+                <p class="font-semibold text-luxury dark:text-cream">WhatsApp</p>
+                <a href="https://wa.me/918709783627" target="_blank" class="text-gold hover:underline">Chat with us on
+                  WhatsApp</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="text-2xl mt-1">🕐</span>
+              <div>
+                <p class="font-semibold text-luxury dark:text-cream">Working Hours</p>
+                <p class="text-gray-600 dark:text-gray-400">Monday — Sunday: 9:00 AM — 9:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Contact Form -->
+        <div data-animate="fade-left">
+          <form class="space-y-5" id="contactForm" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Your Name"
+              class="w-full px-5 py-4 rounded-xl border border-gray-200 dark:border-luxury-lighter bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold transition-colors"
+              required />
+            <input type="tel" placeholder="Phone Number"
+              class="w-full px-5 py-4 rounded-xl border border-gray-200 dark:border-luxury-lighter bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold transition-colors"
+              required />
+            <select
+              class="w-full px-5 py-4 rounded-xl border border-gray-200 dark:border-luxury-lighter bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold transition-colors">
+              <option value="">Select Service</option>
+              <option>Wedding Decoration</option>
+              <option>Birthday Party</option>
+              <option>Corporate Event</option>
+              <option>Stage Design</option>
+              <option>Other</option>
+            </select>
+            <textarea placeholder="Tell us about your event..." rows="4"
+              class="w-full px-5 py-4 rounded-xl border border-gray-200 dark:border-luxury-lighter bg-white/50 dark:bg-luxury/50 dark:text-cream font-body focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+            <button type="submit" class="cta-btn w-full">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAP SECTION ========== -->
+  <section class="bg-cream dark:bg-luxury" id="map">
+    <div class="w-full h-[400px]">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.5!2d85.33!3d23.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDIyJzEyLjAiTiA4NcKwMTknNDguMCJF!5e0!3m2!1sen!2sin!4v1"
+        width="100%" height="100%" style="border:0; filter: grayscale(30%) contrast(1.1);" allowfullscreen=""
+        loading="lazy" title="OmKar Flowers Location"></iframe>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-luxury text-cream py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <!-- Brand -->
+        <div>
+          <p class="font-cursive text-3xl text-gold mb-4">OmKar Flowers</p>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Luxury flower decoration and event styling. Making every moment unforgettable with exquisite floral
+            artistry.
+          </p>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display text-lg font-semibold mb-4 text-gold">Quick Links</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#home" class="text-gray-400 hover:text-gold transition-colors text-sm">Home</a>
+            <a href="#about" class="text-gray-400 hover:text-gold transition-colors text-sm">About Us</a>
+            <a href="#services" class="text-gray-400 hover:text-gold transition-colors text-sm">Services</a>
+            <a href="#gallery" class="text-gray-400 hover:text-gold transition-colors text-sm">Gallery</a>
+            <a href="#packages" class="text-gray-400 hover:text-gold transition-colors text-sm">Packages</a>
+            <a href="#contact" class="text-gray-400 hover:text-gold transition-colors text-sm">Contact</a>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div>
+          <h4 class="font-display text-lg font-semibold mb-4 text-gold">Contact</h4>
+          <div class="space-y-3 text-sm text-gray-400">
+            <p>📍 Opp. Hanuman Mandir, Morabadi, Ranchi</p>
+            <p>📞 <a href="tel:08709783627" class="hover:text-gold transition-colors">08709783627</a></p>
+            <p>📞 <a href="tel:8797400994" class="hover:text-gold transition-colors">8797400994</a></p>
+            <p>💬 <a href="https://wa.me/918709783627" class="hover:text-gold transition-colors">WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-8 text-center">
+        <p class="text-gray-500 text-sm">&copy; 2024 OmKar Flowers. All rights reserved. Crafted with 🌸 in Ranchi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== WHATSAPP FLOATING BUTTON ========== -->
+  <a href="https://wa.me/918709783627" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- ========== MUSIC TOGGLE ========== -->
+  <div class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+    <div class="music-bars">
+      <div class="music-bar" style="height: 4px;"></div>
+      <div class="music-bar" style="height: 4px;"></div>
+      <div class="music-bar" style="height: 4px;"></div>
+      <div class="music-bar" style="height: 4px;"></div>
+    </div>
+  </div>
+
+  <!-- Main JS -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

@@ -2,69 +2,80 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#fdf2f8',
-          100: '#fce7f3',
-          200: '#fbcfe8',
-          300: '#f9a8d4',
-          400: '#f472b6',
-          500: '#ec4899', // Pink
-          600: '#db2777',
-          700: '#be185d',
-          800: '#9d174d',
-          900: '#831843',
+        cream: '#F8F4EC',
+        gold: {
+          DEFAULT: '#D4AF37',
+          light: '#E8D48B',
+          dark: '#B8941F',
         },
-        secondary: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7', // Purple
-          600: '#9333ea',
-          700: '#7e22ce',
-          800: '#6b21a8',
-          900: '#581c87',
+        floral: {
+          DEFAULT: '#8B5E83',
+          light: '#A87DA1',
+          dark: '#6E4A68',
         },
-        accent: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e', // Green
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
+        luxury: {
+          DEFAULT: '#1C1C1C',
+          light: '#2D2D2D',
+          lighter: '#3D3D3D',
         },
-        'floral-white': '#fdfbf7',
+        rose: {
+          soft: '#FADADD',
+          blush: '#F4C2C2',
+          deep: '#C21E56',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'], // Elegant for headings
+        display: ['"Playfair Display"', 'serif'],
+        body: ['Poppins', 'sans-serif'],
+        cursive: ['"Great Vibes"', 'cursive'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
+        'float-slow': 'float 10s ease-in-out infinite',
         'float-delayed': 'float 6s ease-in-out 3s infinite',
+        'shimmer': 'shimmer 3s ease-in-out infinite',
+        'bloom': 'bloom 1.5s ease-out forwards',
+        'petal-fall': 'petalFall 8s linear infinite',
         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-        'spin-slow': 'spin 12s linear infinite',
+        'glow': 'glow 2s ease-in-out infinite',
+        'spin-slow': 'spin 20s linear infinite',
       },
       keyframes: {
         float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '50%': { transform: 'translateY(-20px) rotate(3deg)' },
+        },
+        shimmer: {
+          '0%, 100%': { opacity: '0.5' },
+          '50%': { opacity: '1' },
+        },
+        bloom: {
+          '0%': { transform: 'scale(0)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        petalFall: {
+          '0%': { transform: 'translateY(-10vh) rotate(0deg)', opacity: '1' },
+          '100%': { transform: 'translateY(110vh) rotate(720deg)', opacity: '0' },
         },
         fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '0%': { opacity: '0', transform: 'translateY(40px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
-        }
-      }
+        },
+        glow: {
+          '0%, 100%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.3)' },
+          '50%': { boxShadow: '0 0 40px rgba(212, 175, 55, 0.6)' },
+        },
+      },
+      backgroundImage: {
+        'gradient-gold': 'linear-gradient(135deg, #D4AF37 0%, #F8F4EC 50%, #D4AF37 100%)',
+        'gradient-floral': 'linear-gradient(135deg, #8B5E83 0%, #FADADD 50%, #8B5E83 100%)',
+      },
     },
   },
   plugins: [],
